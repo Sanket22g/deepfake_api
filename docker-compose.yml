@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  deepfake-api:
+    build: .
+    container_name: deepfake-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=/app/full_checkpoint.pth
+    restart: unless-stopped
